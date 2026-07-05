@@ -1,0 +1,11 @@
+/* Portfolio design tokens — populated in Part 3 */
+:root {
+  --color-bg: #0a0a0a;
+  --color-surface: #111111;
+  --color-accent: #6366f1;
+  --color-accent-2: #a855f7;
+  --color-text-primary: #f4f4f5;
+  --color-text-muted: #71717a;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}

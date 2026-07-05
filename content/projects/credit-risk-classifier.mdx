@@ -1,0 +1,33 @@
+---
+title: "Credit Risk Classifier"
+summary: "ML pipeline predicting loan default risk with 88% accuracy using SMOTE-balanced data."
+tags: ["Machine Learning", "Classification", "Data Science"]
+techStack: ["Python", "Pandas", "Scikit-learn", "SMOTE", "XGBoost", "Streamlit", "Plotly"]
+liveUrl: "https://github.com/sufyancreatives"
+githubUrl: "https://github.com/sufyancreatives"
+featured: true
+publishedAt: "2024-08-01"
+---
+
+## Problem
+
+Financial institutions face significant losses from loan defaults. The core challenge: raw loan datasets are severely class-imbalanced — typically 93% non-default vs 7% default — meaning any naive model will learn to predict "safe" for everything and still look 93% accurate while completely failing its actual purpose.
+
+## Method
+
+1. **Data Cleaning** — Removed duplicates, imputed missing values with median/mode, capped outliers using the IQR method.
+2. **EDA** — Correlation heatmaps revealed that `loan_to_income_ratio` and `credit_history_months` were the strongest default predictors.
+3. **SMOTE** — Applied Synthetic Minority Oversampling Technique to balance the training set, synthesizing minority-class samples to a 60/40 ratio.
+4. **Model Comparison** — Trained Logistic Regression, Random Forest, and XGBoost with stratified 5-fold cross-validation.
+5. **Evaluation** — Selected XGBoost based on AUC-ROC (0.84), precision, recall, and F1-score on the held-out test set.
+
+## Insight
+
+SMOTE made the decisive difference: without it, Random Forest showed 0.61 recall on the minority class; with SMOTE applied, the same model jumped to 0.79. The ensemble methods consistently outperformed logistic regression — accuracy improved from 79% to 88% by switching from LR to XGBoost.
+
+## Impact
+
+- **88% accuracy** on held-out test data
+- **0.84 AUC-ROC** — strong discriminative ability
+- Live Streamlit dashboard allows real-time risk prediction by inputting applicant features
+- Feature importance chart identifies top 5 risk drivers for explainable AI output

@@ -1,0 +1,33 @@
+---
+title: "Sales Analytics Dashboard"
+summary: "Interactive Streamlit dashboard for exploratory sales analysis with dark-themed Plotly charts."
+tags: ["Data Visualization", "EDA", "Dashboard"]
+techStack: ["Python", "Pandas", "Streamlit", "Plotly", "NumPy"]
+liveUrl: "https://github.com/sufyancreatives"
+githubUrl: "https://github.com/sufyancreatives"
+featured: true
+publishedAt: "2024-10-01"
+---
+
+## Problem
+
+Business stakeholders need to understand sales trends in real time, but raw CSV exports are unreadable to non-technical decision-makers. Static charts in Excel don't support filtering or drill-down. The goal was to build a self-serve analytics tool requiring zero SQL or Python knowledge to operate.
+
+## Method
+
+1. **Data Ingestion** — Streamlit file uploader accepts raw CSV; Pandas handles parsing with automatic dtype inference.
+2. **Cleaning Pipeline** — Null handling, date parsing, category normalization, and outlier flagging using z-score.
+3. **KPI Derivation** — Computed monthly revenue growth %, category contribution, top-10 SKUs, and rolling 30-day averages.
+4. **Visualization Suite** — 6 Plotly chart types: bar (category revenue), line (time trend), pie (segment share), scatter (margin vs volume), heatmap (day-of-week patterns), waterfall (MoM delta).
+5. **UI** — Streamlit sidebar filters for date range, region, and product category update all charts simultaneously.
+
+## Insight
+
+The heatmap chart revealed a consistent Thursday afternoon sales spike across all regions — information buried in 50,000 rows that no one had noticed. The waterfall chart made monthly variance immediately legible to non-analysts.
+
+## Impact
+
+- Reduced weekly reporting time from 4 hours (manual Excel) to under 5 minutes
+- 6 interactive chart types with real-time sidebar filtering
+- Dark-themed design improves readability in presentation contexts
+- Adopted by 2 freelance clients for ongoing monthly reporting

@@ -1,0 +1,276 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Analytics Noir Design Tokens ─────────────────────────────────────────── */
+@theme inline {
+  /* Fonts */
+  --font-sans:    var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono:    var(--font-mono);
+
+  /* Shadcn bridge */
+  --color-background:             var(--background);
+  --color-foreground:             var(--foreground);
+  --color-card:                   var(--card);
+  --color-card-foreground:        var(--card-foreground);
+  --color-border:                 var(--border);
+  --color-input:                  var(--input);
+  --color-primary:                var(--primary);
+  --color-primary-foreground:     var(--primary-foreground);
+  --color-muted:                  var(--muted);
+  --color-muted-foreground:       var(--muted-foreground);
+  --color-ring:                   var(--ring);
+  --color-destructive:            var(--destructive);
+
+  /* Chart tokens */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Radius scale */
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  /* ── Neon Circuit palette ─────────────────────────────────────────── */
+  --color-accent-cyan: #22e1ff;
+  --color-accent-blue: #2f8fff;
+  --color-neon-bg:     #05050a;
+  --color-neon-panel:  #0b1220;
+  --color-neon-border: #14223f;
+  --color-neon-text:   #f0f2f5;
+  --color-neon-muted:  #6b7c9e;
+}
+
+/* ── Light theme (Daylight Circuit) ───────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --background:         #f4f6f9;
+  --foreground:         #0b1220;
+  --card:               #ffffff;
+  --card-foreground:    #0b1220;
+  --popover:            #ffffff;
+  --popover-foreground: #0b1220;
+  --primary:            #2f8fff;
+  --primary-foreground: #ffffff;
+  --secondary:          #e2e8f0;
+  --secondary-foreground: #0b1220;
+  --muted:              #e2e8f0;
+  --muted-foreground:   #4e5d78;
+  --accent:             #2f8fff;
+  --accent-foreground:  #ffffff;
+  --destructive:        oklch(0.704 0.191 22.216);
+  --border:             #e2e8f0;
+  --input:              #e2e8f0;
+  --ring:               #2f8fff;
+  --chart-1:            #2f8fff;
+  --chart-2:            #22e1ff;
+  --chart-3:            #8b5cf6;
+  --chart-4:            #10b981;
+  --chart-5:            #f43f5e;
+  --radius:             0.625rem;
+}
+
+/* ── Dark theme (Neon Circuit — Default) ──────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+  --background:         #05050a;
+  --foreground:         #f0f2f5;
+  --card:               #0b1220;
+  --card-foreground:    #f0f2f5;
+  --popover:            #0b1220;
+  --popover-foreground: #f0f2f5;
+  --primary:            #22e1ff;
+  --primary-foreground: #05050a;
+  --secondary:          #0f1b33;
+  --secondary-foreground: #f0f2f5;
+  --muted:              #0f1b33;
+  --muted-foreground:   #6b7c9e;
+  --accent:             #22e1ff;
+  --accent-foreground:  #05050a;
+  --destructive:        oklch(0.704 0.191 22.216);
+  --border:             #14223f;
+  --input:              #14223f;
+  --ring:               #22e1ff;
+  --chart-1:            #22e1ff;
+  --chart-2: #2f8fff;
+  --chart-3: #8b5cf6;
+  --chart-4: #10b981;
+  --chart-5: #f43f5e;
+}
+
+/* ── Base styles ──────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply scroll-smooth;
+    background-color: var(--background);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-color: var(--background);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Typography defaults */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--foreground);
+  }
+
+  p { line-height: 1.7; }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--background); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--primary) 30%, transparent); }
+}
+
+/* ── Custom utilities ─────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Gradient text */
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, var(--chart-1) 0%, var(--chart-2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-amber {
+    background: linear-gradient(135deg, #f59e0b 0%, #f43f5e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glassmorphic surfaces */
+  .glass {
+    background: color-mix(in srgb, var(--card) 65%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+
+  .glass-strong {
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+
+  /* Glow effects */
+  .glow-cyan {
+    box-shadow: 0 0 20px color-mix(in srgb, var(--primary) 12%, transparent), 0 0 60px color-mix(in srgb, var(--primary) 4%, transparent);
+  }
+
+  .glow-cyan-strong {
+    box-shadow: 0 0 30px color-mix(in srgb, var(--primary) 22%, transparent), 0 0 80px color-mix(in srgb, var(--primary) 6%, transparent);
+  }
+
+  .glow-amber {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+  }
+
+  /* Hero dot-grid background */
+  .dot-grid {
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--primary) 6%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Section divider */
+  .section-divider {
+    border-color: var(--border);
+  }
+
+  /* Neon border */
+  .border-cyan { border-color: color-mix(in srgb, var(--primary) 25%, transparent); }
+  .border-amber { border-color: rgba(245, 158, 11, 0.3); }
+
+  /* Card hover lift */
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px color-mix(in srgb, var(--primary) 10%, transparent);
+    border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+
+  /* Cyan progress fill */
+  .progress-cyan {
+    background: linear-gradient(90deg, var(--chart-2), var(--chart-1));
+  }
+
+  /* Tag chip */
+  .tag-chip {
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+    color: var(--primary);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 99px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.025em;
+  }
+
+  .tag-amber {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    color: #f59e0b;
+  }
+
+  .tag-violet {
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    color: #8b5cf6;
+  }
+}
+
+/* ── Keyframes ────────────────────────────────────────────────────────────── */
+@keyframes skeleton-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Reduced-motion override ──────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

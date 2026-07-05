@@ -1,0 +1,33 @@
+---
+title: "Student Performance Predictor"
+summary: "Predictive ML model identifying at-risk students from academic and demographic features."
+tags: ["Machine Learning", "EDA", "Predictive Modeling"]
+techStack: ["Python", "Pandas", "Scikit-learn", "Matplotlib", "Seaborn", "Streamlit"]
+liveUrl: "https://github.com/sufyancreatives"
+githubUrl: "https://github.com/sufyancreatives"
+featured: true
+publishedAt: "2025-01-01"
+---
+
+## Problem
+
+Educational institutions struggle to identify at-risk students before final exams. By the time grades drop, intervention is too late. The goal: build a model that flags risk early using mid-semester behavioral and demographic signals.
+
+## Method
+
+1. **EDA** — Analyzed 400 student records; visualized score distributions, correlation heatmaps between study hours, parental support, and final grades, and pair plots by risk category.
+2. **Feature Engineering** — Created `study_to_absence_ratio`, `parental_support_score`, and `engagement_index` composite features.
+3. **Model Training** — Compared Decision Tree, K-Nearest Neighbors, and Random Forest using stratified 5-fold cross-validation.
+4. **Evaluation** — Selected Random Forest (best F1 on minority "at-risk" class). Plotted precision-recall curves and confusion matrices.
+5. **Deployment** — Streamlit UI lets educators input current student data and receive an instant risk prediction with confidence percentage.
+
+## Insight
+
+`study_to_absence_ratio` was the single strongest predictor — more informative than raw study hours or absences individually. Students with a ratio below 2.0 were at-risk with 78% probability. Parental support level was the second strongest signal.
+
+## Impact
+
+- **86% accuracy** on held-out test data
+- Enables counselors to intervene 6–8 weeks before finals
+- Feature importance visualization provides interpretable, actionable signals
+- Streamlit interface requires no technical knowledge to use

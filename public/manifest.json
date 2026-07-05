@@ -1,0 +1,16 @@
+{
+  "name": "Muhammad Sufyan — Portfolio",
+  "short_name": "Sufyan.dev",
+  "description": "Data Analyst & Full-Stack Developer portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07091a",
+  "theme_color": "#00d4ff",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}
